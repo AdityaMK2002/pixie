@@ -30,12 +30,8 @@ The steps, in plain words. Add a picture if it helps:
 
 ## 5. What could go wrong?
 
-Anything unsure, or any other way to do it. Say why you picked this way.
+Anything unsure, or any other way to do it. Say why you picked this way..
 
-## 6. Self-review notes
-
-Notes from re-reading, with the date.
-
-## 7. Result
+## 6. Result
 
 Fill in after it's built: what I did, what changed from the plan, what I learned.
