@@ -17,7 +17,7 @@ This gives Pixie a face to begin.
 
 ## 3. What does "done" look like?
 
-- [ ] Running this function allows to see an empty window of size 1280X720 open and then close 
+- [x] Running this function allows to see an empty window of size 1280X720 open and then close 
 
 ## 4. How will we do it?
 
