@@ -30,4 +30,4 @@ pygame may fail to install on a very new Python version.
 
 ## 6. Result
 
-Fill in after it's built: what I did, what changed from the plan, what I learned.
+The empty window is built using pygame. 
