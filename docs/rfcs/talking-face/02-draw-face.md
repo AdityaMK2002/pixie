@@ -24,9 +24,9 @@ Pixie needs to display different faces in different stages while listening and r
 
 ## 3. What does "done" look like?
 
-- [ ] `python -m face.window` opens the window with the Idle face
-- [ ] Keys 1 to 4 switch between Idle, Listening, Thinking and Talking
-- [ ] Each face matches its design above
+- [x] `python -m face.window` opens the window with the Idle face
+- [x] Keys 1 to 4 switch between Idle, Listening, Thinking and Talking
+- [x] Each face matches its design above
 
 ## 4. How will we do it?
 
@@ -39,4 +39,4 @@ The exact shapes may not be recreate-able in pygame.
 
 ## 6. Result
 
-Fill in after it's built: what I did, what changed from the plan, what I learned.
+Curves drawn by stamping circles, and line ends are rounded rather than flat as in the design. All the 4 faces complete.
