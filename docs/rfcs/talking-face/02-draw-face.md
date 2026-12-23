@@ -4,7 +4,7 @@
 |---|---|
 | **Branch** | `talking-face` |
 | **Author** | Kamal Aditya Madakasira |
-| **Status** | Approved |
+| **Status** | Done |
 | **Date** | 22-12-2026 |
 
 ## 1. What are we doing?
