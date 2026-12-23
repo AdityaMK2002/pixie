@@ -11,11 +11,16 @@ def draw_curve(screen, p0, p1, p2, p3, width, color):
         point = bezier_point(p0, p1, p2, p3, i / 100)
         pygame.draw.circle(screen, color, point, width / 2)
 
-def draw_eyes(screen, face):
+def draw_eyes(screen, face, openness):
     for name in ["left_eye", "right_eye", "left_pupil", "right_pupil", "left_eye_highlight", "right_eye_highlight"]:
         if name in face:
             if face[name]["type"] == "circle":
-                pygame.draw.circle(screen, face[name]["color"], face[name]["center"], face[name]["radius"])
+                eye_y = face["left_eye"]["center"][1]
+                part = face[name]
+                cx, cy = part["center"]
+                radius = part["radius"]
+                new_cy = eye_y + (cy - eye_y) * openness
+                pygame.draw.ellipse(screen, part["color"], (cx-radius, new_cy - radius * openness, 2*radius, 2*radius*openness))
 
 def draw_brows(screen, face):
     if "left_brow" in face:
@@ -35,8 +40,8 @@ def draw_mouth(screen, face):
             pygame.draw.rect(screen, face["mouth"]["color"], face["mouth"]["outer"], border_radius=face["mouth"]["outer_radius"])
             pygame.draw.rect(screen, face["mouth"]["inner_color"], face["mouth"]["inner"], border_radius=face["mouth"]["inner_radius"])
 
-def draw_face(screen, face):
+def draw_face(screen, face, openness):
     screen.fill(face["bg_color"])
-    draw_eyes(screen, face)
+    draw_eyes(screen, face, openness)
     draw_brows(screen, face)
     draw_mouth(screen, face)

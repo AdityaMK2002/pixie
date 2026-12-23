@@ -4,7 +4,7 @@
 |---|---|
 | **Branch** | `talking-face` |
 | **Author** | Kamal Aditya Madakasira |
-| **Status** | Approved |
+| **Status** | Done |
 | **Date** | 23-12-2026 |
 
 ## 1. What are we doing?
@@ -17,9 +17,9 @@ Pixie needs animations like blink, mouth moving, talking etc to make it it look 
 
 ## 3. What does "done" look like?
 
-- [ ] All four faces blink every few seconds
-- [ ] The blink looks smooth
-- [ ] Switching faces with keys 1 to 4 doesn't interrupt the blinking
+- [x] All four faces blink every few seconds
+- [x] The blink looks smooth
+- [x] Switching faces with keys 1 to 4 doesn't interrupt the blinking
 
 ## 4. How will we do it?
 
@@ -31,3 +31,4 @@ The speed of blinking may not look realistic. Squashing the eyes may look less n
 
 ## 6. Result
 
+The eyes squash using an openness value, it blinks every 3 seconds, and randomness is left for later.

@@ -1,6 +1,7 @@
 import pygame
 from face.draw_face import draw_face
 from face.faces import IDLE, LISTENING, THINKING, TALKING
+from face.blink import get_openness
 
 WIDTH, HEIGHT = 1280, 720
 
@@ -24,7 +25,8 @@ while running:
                 current_face = THINKING
             if event.key == pygame.K_4:
                 current_face = TALKING
-    draw_face(screen, current_face)
+    openness = get_openness(pygame.time.get_ticks())
+    draw_face(screen, current_face, openness)
     pygame.display.flip()
 
 pygame.quit()
