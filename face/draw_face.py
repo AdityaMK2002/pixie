@@ -30,18 +30,25 @@ def draw_brows(screen, face):
         if face["right_brow"]["type"] == "curve":
             draw_curve(screen, *face["right_brow"]["points"], face["right_brow"]["width"], face["right_brow"]["color"])
 
-def draw_mouth(screen, face):
+def draw_mouth(screen, face, mouth_openness):
     if "mouth" in face:
         if face["mouth"]["type"] == "curve":
             draw_curve(screen, *face["mouth"]["points"], face["mouth"]["width"], face["mouth"]["color"])
         if face["mouth"]["type"] == "circle":
             pygame.draw.circle(screen, face["mouth"]["color"], face["mouth"]["center"], face["mouth"]["radius"])
         if face["mouth"]["type"] == "open":
-            pygame.draw.rect(screen, face["mouth"]["color"], face["mouth"]["outer"], border_radius=face["mouth"]["outer_radius"])
-            pygame.draw.rect(screen, face["mouth"]["inner_color"], face["mouth"]["inner"], border_radius=face["mouth"]["inner_radius"])
+            part = face["mouth"]
+            x, y, w, h = part["outer"]
+            new_h = h * mouth_openness
+            new_y = y + (h - new_h) / 2
+            pygame.draw.rect(screen, part["color"], (x, new_y, w, new_h), border_radius=part["outer_radius"])
+            x_in, y_in, w_in, h_in = part["inner"]
+            new_h_in = h_in * mouth_openness
+            new_y_in = y_in + (h_in - new_h_in) / 2
+            pygame.draw.rect(screen, part["inner_color"], (x_in, new_y_in, w_in, new_h_in), border_radius=part["inner_radius"])
 
-def draw_face(screen, face, openness):
+def draw_face(screen, face, openness, mouth_openness):
     screen.fill(face["bg_color"])
     draw_eyes(screen, face, openness)
     draw_brows(screen, face)
-    draw_mouth(screen, face)
+    draw_mouth(screen, face, mouth_openness)
